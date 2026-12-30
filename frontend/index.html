@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VideoRAG AI</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/frontend/style.css?v=5">
+</head>
+
+<body>
+    <div class="app-container">
+
+        <header class="header">
+            <div class="brand">
+                <div class="brand-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="5" width="18" height="14" rx="3"></rect>
+                        <path d="m10 9 5 3-5 3V9Z"></path>
+                    </svg>
+                </div>
+
+                <div class="brand-text">
+                    <h1>VideoRAG</h1>
+                    <span>AI Video Intelligence</span>
+                </div>
+            </div>
+
+            <div class="header-status">
+                <span class="status-dot" id="status-dot"></span>
+                <span id="status-text">System ready</span>
+            </div>
+        </header>
+
+        <main class="main-layout">
+
+            <aside class="sidebar">
+                <div class="sidebar-heading">
+                    <div>
+                        <h2>Your Library</h2>
+                        <p>Manage your indexed videos</p>
+                    </div>
+
+                    <button class="icon-button"
+                            id="refresh-library-button"
+                            title="Refresh library"
+                            type="button">
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 7v5h-5"></path>
+                            <path d="M4 17v-5h5"></path>
+                            <path d="M5.6 9a7 7 0 0 1 11.5-2L20 12"></path>
+                            <path d="M4 12l2.9 5a7 7 0 0 0 11.5-2"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <div id="library-message" class="library-message">
+                    Loading your videos...
+                </div>
+
+                <div id="video-library" class="video-library"></div>
+
+                <div class="sidebar-footer">
+                    <div class="sidebar-footer-icon">
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 3 4 7v5c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7l-8-4Z"></path>
+                            <path d="m9 12 2 2 4-4"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <strong>Private workspace</strong>
+                        <span>Your videos stay in your environment.</span>
+                    </div>
+                </div>
+            </aside>
+
+            <section class="chat-panel">
+
+                <div id="selected-video-message" class="selected-video-message">
+                    Select a video from your library or upload a new one to get started.
+                </div>
+
+                <div id="video-info-card" class="selected-video-info hidden">
+                    <div class="selected-video-icon">
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="5" width="18" height="14" rx="3"></rect>
+                            <path d="m10 9 5 3-5 3V9Z"></path>
+                        </svg>
+                    </div>
+
+                    <div class="selected-video-details">
+                        <span class="eyebrow">CURRENT VIDEO</span>
+                        <h3 id="video-filename">No video selected</h3>
+                        <div class="video-metadata">
+                            <span id="video-id"></span>
+                            <span class="metadata-separator">•</span>
+                            <span id="video-duration"></span>
+                        </div>
+                    </div>
+
+                    <div id="selected-video-actions" class="selected-video-actions hidden">
+                        <button id="process-selected-button"
+                                class="secondary-button hidden"
+                                type="button">
+                            Process video
+                        </button>
+                    </div>
+                </div>
+
+                <div id="processing-status" class="processing-status hidden"></div>
+
+                <div id="chat-content" class="chat-messages">
+
+                    <div id="welcome-state" class="welcome-state">
+                        <div class="welcome-icon">
+                            <svg viewBox="0 0 24 24" fill="none"
+                                 stroke="currentColor" stroke-width="1.7"
+                                 stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="5" width="18" height="14" rx="3"></rect>
+                                <path d="m10 9 5 3-5 3V9Z"></path>
+                            </svg>
+                        </div>
+
+                        <h2>Ask anything about your videos.</h2>
+
+                        <p>
+                            Upload a video, let VideoRAG understand its content,
+                            and ask questions in natural language.
+                        </p>
+
+                        <div class="welcome-features">
+                            <div class="welcome-feature">
+                                <span class="feature-icon">✦</span>
+                                <span>Context-aware answers</span>
+                            </div>
+                            <div class="welcome-feature">
+                                <span class="feature-icon">◷</span>
+                                <span>Timestamped references</span>
+                            </div>
+                            <div class="welcome-feature">
+                                <span class="feature-icon">▶</span>
+                                <span>Relevant video snippets</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="question-card" class="question-card hidden">
+                        <div class="question-input-wrapper">
+                            <textarea id="question-input"
+                                      placeholder="Ask a question about this video..."
+                                      rows="1"></textarea>
+
+                            <button id="ask-button"
+                                    class="ask-button"
+                                    type="button"
+                                    title="Send question">
+                                <svg viewBox="0 0 24 24" fill="none"
+                                     stroke="currentColor" stroke-width="2"
+                                     stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="m22 2-7 20-4-9-9-4Z"></path>
+                                    <path d="M22 2 11 13"></path>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <p class="input-hint">
+                            Press Enter to send · Shift + Enter for a new line
+                        </p>
+                    </div>
+
+                    <div id="answer-card" class="answer-card hidden">
+                        <div class="response-heading">
+                            <div class="response-avatar">AI</div>
+                            <div>
+                                <strong>VideoRAG Assistant</strong>
+                                <span>Generated response</span>
+                            </div>
+                        </div>
+
+                        <div id="answer" class="answer"></div>
+                    </div>
+
+                    <div id="sources-card" class="sources-card hidden">
+                        <div class="sources-heading">
+                            <div>
+                                <h3>Referenced moments</h3>
+                                <p>Relevant sections from your video</p>
+                            </div>
+                        </div>
+
+                        <div id="sources" class="sources"></div>
+                    </div>
+
+                </div>
+
+                <div class="upload-composer">
+                    <div class="upload-container">
+
+                        <input type="file"
+                               id="video-input"
+                               accept=".mp4,.mov,.mkv,.avi,.webm,video/*"
+                               hidden>
+
+                        <label for="video-input" class="file-label">
+                            <span class="upload-icon">
+                                <svg viewBox="0 0 24 24" fill="none"
+                                     stroke="currentColor" stroke-width="2"
+                                     stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 16V4"></path>
+                                    <path d="m7 9 5-5 5 5"></path>
+                                    <path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"></path>
+                                </svg>
+                            </span>
+
+                            <span class="upload-label-text">
+                                <strong>Add a new video</strong>
+                                <span>Choose a video from your device</span>
+                            </span>
+                        </label>
+
+                        <div class="upload-actions">
+                            <span id="file-name" class="file-name">
+                                No file selected
+                            </span>
+
+                            <button id="process-button"
+                                    class="process-button"
+                                    type="button">
+                                <svg viewBox="0 0 24 24" fill="none"
+                                     stroke="currentColor" stroke-width="2"
+                                     stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 5v14"></path>
+                                    <path d="M5 12h14"></path>
+                                </svg>
+                                Upload video
+                            </button>
+                        </div>
+
+                    </div>
+
+                    <p class="upload-hint">
+                        Supported formats: MP4, MOV, MKV, AVI and WEBM
+                    </p>
+                </div>
+
+                <footer class="chat-footer">
+                    Powered by Whisper · FAISS · Ollama
+                </footer>
+
+            </section>
+        </main>
+    </div>
+
+    <script src="/frontend/app.js?v=3"></script>
+</body>
+</html>

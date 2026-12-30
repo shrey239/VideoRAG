@@ -1,0 +1,13 @@
+
+fastapi
+uvicorn[standard]
+python-multipart
+openai-whisper
+sentence-transformers
+faiss-cpu
+numpy
+pydantic
+pydantic-settings
+python-dotenv
+requests
+ollama

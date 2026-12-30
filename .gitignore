@@ -1,0 +1,48 @@
+# Python virtual environments
+venv/
+.venv/
+env/
+rag_video/
+mcp_env/
+
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Generated VideoRAG data
+data/*
+!data/.gitkeep
+
+# Model and ML caches
+.cache/
+.cache_huggingface/
+huggingface/
+transformers/
+sentence_transformers/
+
+# Logs and temporary files
+*.log
+logs/
+tmp/
+temp/
+
+# macOS
+.DS_Store
+
+# IDE settings
+.idea/
+.vscode/
+
+# Historical files and backups
+app/1
+app/models/1
+frontend/1
+frontend/index.html_bkp
+frontend/style.css_bkp
+frontend/app.js.backup
